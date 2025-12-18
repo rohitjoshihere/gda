@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Governance Drafting Agent (GDA) | Government of Odisha</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background forest elements -->
+    <div class="nature-background">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+        <div class="bamboo bamboo-1"></div>
+        <div class="bamboo bamboo-2"></div>
+        <div class="bamboo bamboo-3"></div>
+        <div class="tree tree-1"></div>
+        <div class="tree tree-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">
+                    <h1>Governance Drafting Agent</h1>
+                    <p class="subtitle">Government of Odisha | ଓଡ଼ିଶା ସରକାର</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                <span id="system-status">System Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Introduction Card -->
+        <div class="intro-card">
+            <div class="intro-icon">🌲</div>
+            <h2>Official Document Drafting System</h2>
+            <p>Generate official government documents with proper formatting and bilingual support</p>
+            <div class="doc-types-grid">
+                <div class="doc-type-chip">🌿 Office Notes</div>
+                <div class="doc-type-chip">🌿 Letters</div>
+                <div class="doc-type-chip">🌿 Orders</div>
+                <div class="doc-type-chip">🌿 GRs</div>
+                <div class="doc-type-chip">🌿 Circulars</div>
+                <div class="doc-type-chip">🌿 MoMs</div>
+            </div>
+        </div>
+
+        <!-- Drafting Form -->
+        <div class="drafting-form">
+            <h3 class="form-title">🌲 Create New Draft</h3>
+
+            <!-- Document Type Selection -->
+            <div class="form-group">
+                <label for="document-type">
+                    <span class="label-icon">📋</span>
+                    Document Type
+                </label>
+                <select id="document-type" class="form-control" required>
+                    <option value="">Select document type...</option>
+                    <option value="note">Office Note</option>
+                    <option value="letter">Official Letter</option>
+                    <option value="order">Office Order</option>
+                    <option value="gr">Government Resolution (GR)</option>
+                    <option value="circular">Circular</option>
+                    <option value="mom">Minutes of Meeting (MoM)</option>
+                </select>
+            </div>
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="department">
+                    <span class="label-icon">🏢</span>
+                    Department / ବିଭାଗ
+                </label>
+                <input type="text" id="department" class="form-control"
+                    placeholder="e.g., Department of Rural Development">
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label for="subject">
+                    <span class="label-icon">💡</span>
+                    Subject Line / ବିଷୟ
+                </label>
+                <input type="text" id="subject" class="form-control" placeholder="Brief subject of the document">
+            </div>
+
+            <!-- Language Selection -->
+            <div class="form-group">
+                <label for="language">
+                    <span class="label-icon">🌐</span>
+                    Output Language
+                </label>
+                <div class="language-selector">
+                    <button type="button" class="lang-btn active" data-lang="en">
+                        English
+                    </button>
+                    <button type="button" class="lang-btn" data-lang="or">
+                        ଓଡ଼ିଆ (Odia)
+                    </button>
+                    <button type="button" class="lang-btn" data-lang="bilingual">
+                        Both Languages
+                    </button>
+                </div>
+                <input type="hidden" id="language" value="en">
+            </div>
+
+            <!-- Content Input -->
+            <div class="form-group">
+                <label for="input-data">
+                    <span class="label-icon">✍️</span>
+                    Content Details / Points
+                    <span class="label-hint">Provide summary, key points, or details to include</span>
+                </label>
+                <textarea id="input-data" class="form-control textarea" rows="8"
+                    placeholder="Enter the points or information to include in the draft:&#10;&#10;- Point 1&#10;- Point 2&#10;- Point 3&#10;&#10;Be specific and include all relevant details..."
+                    required></textarea>
+                <div class="character-count">
+                    <span id="char-count">0</span> characters
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generate-btn" class="btn-generate">
+                <span class="btn-icon">✨</span>
+                <span class="btn-text">Generate Draft</span>
+                <span class="btn-loader"></span>
+            </button>
+
+            <!-- Warning Message -->
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-text">
+                    <strong>Important:</strong> The system will only use the information you provide above.
+                    If any required details are missing, [DETAIL REQUIRED] will be shown in the draft.
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div id="output-section" class="output-section" style="display: none;">
+            <div class="output-header">
+                <h3 class="output-title">📄 Generated Draft</h3>
+                <div class="output-actions">
+                    <button id="copy-btn" class="action-btn">
+                        <span class="btn-icon">📋</span>
+                        Copy
+                    </button>
+                    <button id="download-btn" class="action-btn">
+                        <span class="btn-icon">💾</span>
+                        Download
+                    </button>
+                    <button id="new-draft-btn" class="action-btn-secondary">
+                        <span class="btn-icon">➕</span>
+                        New Draft
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metadata -->
+            <div id="metadata-section" class="metadata-section"></div>
+
+            <!-- Draft Output -->
+            <div id="draft-output" class="draft-output"></div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Generating your official draft...</p>
+                <p class="loading-subtext">This may take a few seconds</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Governance Drafting Agent v1.0 | Powered by AI</p>
+            <p class="footer-note">For official use by Government of Odisha</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
